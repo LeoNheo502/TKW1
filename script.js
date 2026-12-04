@@ -44,7 +44,7 @@
 
         const totalExercises = 48;
         const itemsPerPage = 16;
-        const availableExercises = [1, 2, 3, 4, 5];
+        const availableExercises = [1, 2, 3, 4, 5, 6];
         const totalPages = Math.ceil(totalExercises / itemsPerPage);
 
         let currentPage = 1;

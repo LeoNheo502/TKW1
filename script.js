@@ -35,7 +35,7 @@ const totalExercises = 48;
 const itemsPerPage = 16;
 
 // Danh sách những bài đã hoàn thành
-const availableExercises = [1];
+const availableExercises = [1, 2, 3, 4];
 
 let currentPage = 1;
 
@@ -74,7 +74,7 @@ function renderExercises() {
             : "card disabled";
 
         if (available) {
-            card.href = `bai${id}/bai${id}.html`;
+            card.href = `Bai${id}/Bai${id}.html`;
         }
 
         card.innerHTML = `

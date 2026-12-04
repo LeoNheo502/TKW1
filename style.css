@@ -176,3 +176,117 @@ footer {
     max-width: 320px;
   }
 }
+
+/* GRID LAYOUT */
+
+main {
+  padding: 30px 20px;
+}
+
+.hero {
+  margin-bottom: 35px;
+}
+
+h1 {
+  font-size: clamp(48px, 7vw, 90px);
+}
+
+.exercises {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+
+  width: 100%;
+  max-width: 1000px;
+}
+
+.card {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  min-height: 140px;
+  padding: 20px;
+}
+
+.card h2 {
+  font-size: 42px;
+  margin-top: 12px;
+}
+
+.card.disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* PAGINATION */
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 30px;
+}
+
+.pagination button {
+  min-width: 42px;
+  height: 42px;
+  padding: 0 12px;
+
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 10px;
+
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+
+  backdrop-filter: blur(15px);
+  transition: 0.2s ease;
+}
+
+.pagination button:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-3px);
+}
+
+.pagination button.active {
+  background: white;
+  color: #6024a7;
+  font-weight: bold;
+}
+
+.pagination button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.page-info {
+  margin-top: 15px;
+  font-size: 12px;
+  opacity: 0.6;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+  .exercises {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .card {
+    min-height: 120px;
+  }
+}
+
+@media (max-width: 360px) {
+  .card {
+    padding: 12px;
+  }
+
+  .card h2 {
+    font-size: 32px;
+  }
+}

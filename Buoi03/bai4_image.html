@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bài 04 - Thư viện ảnh</title>
+
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        padding: 30px;
+      }
+
+      .gallery {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-top: 30px;
+      }
+
+      .gallery img {
+        height: 150px;
+        width: auto;
+        border: 1px solid #aaa;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>THƯ VIỆN ẢNH</h1>
+
+    <p>Di chuột lên ảnh để xem chú thích.</p>
+
+    <div class="gallery">
+      <a href="images/anh1.jpg" target="_blank" rel="noopener noreferrer">
+        <img
+          src="images/anh1.jpg"
+          height="150"
+          alt="Ảnh phong cảnh thứ nhất"
+          title="Nhấn để xem ảnh gốc"
+        />
+      </a>
+
+      <img
+        src="images/anh2.jpg"
+        height="150"
+        alt="Ảnh phong cảnh thứ hai"
+        title="Phong cảnh thứ hai"
+      />
+
+      <img
+        src="images/anh3.jpg"
+        height="150"
+        alt="Ảnh phong cảnh thứ ba"
+        title="Phong cảnh thứ ba"
+      />
+    </div>
+  </body>
+</html>

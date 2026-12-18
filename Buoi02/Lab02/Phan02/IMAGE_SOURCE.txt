@@ -1,0 +1,14 @@
+HOA.JPG — HINH MINH HOA BAI 03, LAB 2 PHAN 2
+
+This flower bouquet illustration was created specifically for this package by OpenAI (programmatic illustration).
+No third-party photograph, stock asset, or trademark is incorporated.
+You may use, modify, and commit it to your public coursework repository.
+
+HTML: <img src="hoa.jpg" alt="Bo hoa tuoi minh hoa">
+
+OPTIONAL PHOTOGRAPH SOURCE (NOT INCLUDED):
+Title: DIY flower bouquet.jpg
+Author: ZeroEntry
+License: CC0 1.0 Universal Public Domain Dedication
+Source: https://commons.wikimedia.org/wiki/File:DIY_flower_bouquet.jpg
+The Wikimedia photo was verified for licensing but could not be downloaded in this runtime.

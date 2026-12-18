@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Lab 2 - Part 2 - Exercise 4</title>
+
+    <style>
+      body {
+        font-family: "Times New Roman", serif;
+        margin: 30px;
+      }
+
+      .box {
+        width: fit-content;
+        padding: 10px 25px;
+        margin: 5px 0 15px;
+      }
+
+      .box1 {
+        border: 2px solid salmon;
+      }
+
+      .box2 {
+        border: 2px solid lightgreen;
+        background: #effff0;
+      }
+
+      .box3 {
+        border: 2px solid cornflowerblue;
+        background: #f2fbff;
+      }
+    </style>
+  </head>
+
+  <body>
+    <p>Ordered lists can be very simple.</p>
+
+    <div class="box box1">
+      <ol>
+        <li>Item 1</li>
+        <li>Item 2</li>
+        <li>Item 3</li>
+      </ol>
+    </div>
+
+    <p>Ordered lists can have a variety of types.</p>
+
+    <div class="box box2">
+      <ol type="a">
+        <li>Lowercase letters</li>
+      </ol>
+
+      <ol type="A" start="2">
+        <li>Uppercase letters</li>
+      </ol>
+
+      <ol type="i" start="3">
+        <li>Lowercase Roman numerals</li>
+      </ol>
+
+      <ol type="I" start="4">
+        <li>Uppercase Roman numerals</li>
+      </ol>
+
+      <ol start="5">
+        <li>Arabic numerals</li>
+      </ol>
+    </div>
+
+    <p>Ordered lists can start at different values and with different types.</p>
+
+    <div class="box box3">
+      <ol type="a" start="10">
+        <li>This should be j</li>
+      </ol>
+
+      <ol type="a" start="3">
+        <li>
+          This should be c
+
+          <ol>
+            <li>
+              Lists can nest
+
+              <ol>
+                <li>Nesting depth is unlimited</li>
+              </ol>
+            </li>
+          </ol>
+        </li>
+      </ol>
+    </div>
+  </body>
+</html>

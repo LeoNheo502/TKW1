@@ -1,163 +1,127 @@
 
-// Gradient tracking + exercise pagination
-(() => {
-    "use strict";
+const totalSessions = 16;
+const itemsPerPage = 16;
 
-    function init() {
-        let mouseX = window.innerWidth / 2;
-        let mouseY = window.innerHeight * 0.4;
-        let currentX = mouseX;
-        let currentY = mouseY;
-
-        window.addEventListener("pointermove", (event) => {
-            mouseX = event.clientX;
-            mouseY = event.clientY;
-        });
-
-        function animate() {
-            currentX += (mouseX - currentX) * 0.08;
-            currentY += (mouseY - currentY) * 0.08;
-
-            document.documentElement.style.setProperty(
-                "--mouse-x", `${currentX}px`
-            );
-
-            document.documentElement.style.setProperty(
-                "--mouse-y", `${currentY}px`
-            );
-
-            window.requestAnimationFrame(animate);
-        }
-
-        animate();
-
-        const grid = document.getElementById("exerciseGrid");
-        const pagination = document.getElementById("pagination");
-        const pageInfo = document.getElementById("pageInfo");
-
-        if (!grid || !pagination || !pageInfo) {
-            console.error(
-                "Missing exerciseGrid, pagination or pageInfo in index.html"
-            );
-            return;
-        }
-
-        const totalExercises = 48;
-        const itemsPerPage = 16;
-        const availableExercises = [1, 2, 3, 4, 5, 6];
-        const totalPages = Math.ceil(totalExercises / itemsPerPage);
-
-        let currentPage = 1;
-
-        function element(tag, className, text) {
-            const node = document.createElement(tag);
-
-            if (className) node.className = className;
-            if (text !== undefined) node.textContent = text;
-
-            return node;
-        }
-
-        function render() {
-            grid.textContent = "";
-            pagination.textContent = "";
-
-            const start = (currentPage - 1) * itemsPerPage + 1;
-            const end = Math.min(
-                start + itemsPerPage - 1,
-                totalExercises
-            );
-
-            for (let number = start; number <= end; number++) {
-                const id = String(number).padStart(2, "0");
-
-                const available =
-                    availableExercises.includes(number);
-
-                const card = element(
-                    available ? "a" : "div",
-                    available ? "card" : "card disabled"
-                );
-
-                if (available) {
-                    card.href = `./Bai${id}/Bai${id}.html`;
-                }
-
-                const header = element("div", "card-header");
-
-                header.appendChild(
-                    element("span", "", "EXERCISE")
-                );
-
-                header.appendChild(
-                    element("span", "", available ? "↗" : "🔒")
-                );
-
-                card.appendChild(header);
-
-                card.appendChild(
-                    element("h2", "", id)
-                );
-
-                card.appendChild(
-                    element(
-                        "p",
-                        "",
-                        available
-                            ? `Bài tập HTML ${id}`
-                            : "Chưa có bài tập"
-                    )
-                );
-
-                grid.appendChild(card);
-            }
-
-            function button(label, target, disabled = false) {
-                const btn = element(
-                    "button",
-                    label === String(currentPage) ? "active" : "",
-                    label
-                );
-
-                btn.type = "button";
-                btn.disabled = disabled;
-
-                btn.addEventListener("click", () => {
-                    if (target < 1 || target > totalPages) return;
-
-                    currentPage = target;
-                    render();
-                });
-
-                pagination.appendChild(btn);
-            }
-
-            button("←", currentPage - 1, currentPage === 1);
-
-            for (let i = 1; i <= totalPages; i++) {
-                button(String(i), i);
-            }
-
-            button(
-                "→",
-                currentPage + 1,
-                currentPage === totalPages
-            );
-
-            pageInfo.textContent =
-                `Trang ${currentPage}/${totalPages} · Bài ${start} - ${end}`;
-        }
-
-        render();
+const sessions = {
+    1: {
+        title: "HTML cơ bản",
+        description: "06 bài trên lớp / Lab 1"
+    },
+    2: {
+        title: "Buổi 02",
+        description: "Lab 2 / Nghỉ học"
+    },
+    3: {
+        title: "Danh sách và liên kết",
+        description: "02 bài trên lớp / Chưa có Lab"
     }
+};
 
-    if (document.readyState === "loading") {
-        document.addEventListener(
-            "DOMContentLoaded",
-            init,
-            { once: true }
+let currentPage = 1;
+
+const totalPages = Math.ceil(
+    totalSessions / itemsPerPage
+);
+
+const grid = document.getElementById("exerciseGrid");
+const pagination = document.getElementById("pagination");
+const pageInfo = document.getElementById("pageInfo");
+
+function renderSessions() {
+    grid.innerHTML = "";
+
+    const start = (currentPage - 1) * itemsPerPage;
+    const end = Math.min(
+        start + itemsPerPage,
+        totalSessions
+    );
+
+    for (let i = start; i < end; i++) {
+        const number = i + 1;
+        const id = String(number).padStart(2, "0");
+
+        const session = sessions[number];
+        const available = Boolean(session);
+
+        const card = document.createElement(
+            available ? "a" : "div"
         );
-    } else {
-        init();
+
+        card.className = available
+            ? "card"
+            : "card disabled";
+
+        if (available) {
+            card.href = `./Buoi${id}/index.html`;
+        }
+
+        card.innerHTML = `
+            <h2>${id}</h2>
+
+            <h3>
+                Buổi ${id} ${available ? "↗" : ""}
+            </h3>
+
+            <p>
+                ${available
+                    ? session.title
+                    : "Chưa cập nhật"}
+            </p>
+
+            <p>
+                ${available
+                    ? session.description
+                    : ""}
+            </p>
+        `;
+
+        grid.appendChild(card);
     }
-})();
+
+    pageInfo.textContent =
+        `INDEX ${currentPage} / ${totalPages}`;
+
+    renderPagination();
+}
+
+function renderPagination() {
+    pagination.innerHTML = "";
+
+    if (totalPages <= 1) return;
+
+    createButton(
+        "←",
+        currentPage - 1,
+        currentPage === 1
+    );
+
+    for (let i = 1; i <= totalPages; i++) {
+        createButton(String(i), i);
+    }
+
+    createButton(
+        "→",
+        currentPage + 1,
+        currentPage === totalPages
+    );
+}
+
+function createButton(label, page, disabled = false) {
+    const button = document.createElement("button");
+
+    button.textContent = label;
+    button.disabled = disabled;
+
+    if (label === String(currentPage)) {
+        button.classList.add("active");
+    }
+
+    button.addEventListener("click", () => {
+        currentPage = page;
+        renderSessions();
+    });
+
+    pagination.appendChild(button);
+}
+
+renderSessions();

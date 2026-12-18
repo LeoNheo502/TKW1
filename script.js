@@ -5,15 +5,15 @@ const itemsPerPage = 16;
 const sessions = {
     1: {
         title: "HTML cơ bản",
-        description: "06 bài trên lớp / Lab 1"
+        description: "06 bài trên lớp / 04 bài Lab 1"
     },
     2: {
         title: "Buổi 02",
-        description: "Lab 2 / Nghỉ học"
+        description: "Lab 2"
     },
     3: {
         title: "Danh sách và liên kết",
-        description: "02 bài trên lớp / Chưa có Lab"
+        description: "8,12,4 / Lab 3"
     }
 };
 
@@ -79,7 +79,7 @@ function renderSessions() {
     }
 
     pageInfo.textContent =
-        `INDEX ${currentPage} / ${totalPages}`;
+        `TRANG ${currentPage} / ${totalPages}`;
 
     renderPagination();
 }

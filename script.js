@@ -4,16 +4,16 @@ const itemsPerPage = 16;
 
 const sessions = {
     1: {
-        title: "HTML cơ bản",
+        title: "Ngày 04/12/2026",
         description: "06 bài trên lớp / 04 bài Lab 1"
     },
     2: {
-        title: "Buổi 02",
-        description: "Lab 2"
+        title: "Ngày 11/12/2026",
+        description: "06 bài trên lớp / 06 bài Lab 2"
     },
     3: {
-        title: "Danh sách và liên kết",
-        description: "8,12,4 / Lab 3"
+        title: "Ngày 18/12/2026",
+        description: "05 bài trên lớp / Chưa có Lab"
     }
 };
 

@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài 01 — Table (Bảng HTML)</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <style>
+    body { font-family: Arial, sans-serif; color: #22231e; background: #f0ebdb; margin: 0; line-height: 1.5; }
+    main { max-width: 1100px; margin: 0 auto; padding: 28px 24px 80px; }
+    h1 { font-family: Georgia, 'Times New Roman', serif; font-weight: normal; font-size: clamp(36px, 6vw, 68px); margin: 18px 0 0; }
+    h2 { font-size: 21px; margin: 0 0 14px; }
+    h3 { margin: 4px 0 12px; font-size: 14px; font-weight: normal; }
+    p, small { color: #515541; }
+    a { color: #343825; }
+    section { border-top: 1px solid #8b8d7e; margin-top: 34px; padding-top: 25px; }
+    .examples { display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start; }
+    .sample { background: #fff; border: 1px solid #d1d1c8; padding: 16px; overflow-x: auto; max-width: 100%; }
+    .sample table { margin: 0; }
+    .intro { margin-bottom: 32px; }
+    .background-example { width: 260px; height: 118px; }
+    .background-example td { padding: 7px; }
+    .table-blue { color: #1c478e; }
+    @media (max-width: 550px) { .sample { width: 100%; } main { padding: 16px; } }
+  </style>
+</head>
+<body>
+<main>
+  <a href="index.html">← Quay về Buổi 03</a>
+  <header class="intro">
+    <h1>Bài 01 — Table</h1>
+    <p>Thực hành toàn bộ các ví dụ có mã bảng HTML trong phần <b>HTML Tables</b>.</p>
+  </header>
+
+  <section>
+    <h2>01 / Bảng cơ bản — table, tr, td</h2>
+    <div class="examples"><div class="sample">
+      <table border="1">
+        <tr><td>Hàng 1, ô 1</td><td>Hàng 1, ô 2</td></tr>
+        <tr><td>Hàng 2, ô 1</td><td>Hàng 2, ô 2</td></tr>
+      </table>
+    </div></div>
+  </section>
+
+  <section>
+    <h2>02 / Tiêu đề cột — th</h2>
+    <div class="examples"><div class="sample">
+      <table border="1">
+        <tr><th>Tiêu đề thứ nhất</th><th>Tiêu đề thứ hai</th></tr>
+        <tr><td>Hàng 1, ô 1</td><td>Hàng 1, ô 2</td></tr>
+        <tr><td>Hàng 2, ô 1</td><td>Hàng 2, ô 2</td></tr>
+      </table>
+    </div></div>
+  </section>
+
+  <section>
+    <h2>03 / Độ dày đường viền — border</h2>
+    <div class="examples">
+      <div class="sample"><h3>border="0"</h3>
+        <table border="0"><tr><td>Hàng 1, ô 1</td><td>Hàng 1, ô 2</td></tr><tr><td>Hàng 2, ô 1</td><td>Hàng 2, ô 2</td></tr></table>
+      </div>
+      <div class="sample"><h3>border="3"</h3>
+        <table border="3"><tr><td>Hàng 1, ô 1</td><td>Hàng 1, ô 2</td></tr><tr><td>Hàng 2, ô 1</td><td>Hàng 2, ô 2</td></tr></table>
+      </div>
+      <div class="sample"><h3>border="10"</h3>
+        <table border="10"><tr><td>Hàng 1, ô 1</td><td>Hàng 1, ô 2</td></tr><tr><td>Hàng 2, ô 1</td><td>Hàng 2, ô 2</td></tr></table>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>04 / Khoảng cách từ nội dung đến viền ô — cellpadding</h2>
+    <div class="examples">
+      <div class="sample"><h3>cellpadding="0"</h3>
+        <table border="1" cellpadding="0"><tr><td>Hàng 1, ô 1</td><td>Hàng 1, ô 2</td></tr><tr><td>Hàng 2, ô 1</td><td>Hàng 2, ô 2</td></tr></table>
+      </div>
+      <div class="sample"><h3>cellpadding="10"</h3>
+        <table border="1" cellpadding="10"><tr><td>Hàng 1, ô 1</td><td>Hàng 1, ô 2</td></tr><tr><td>Hàng 2, ô 1</td><td>Hàng 2, ô 2</td></tr></table>
+      </div>
+      <div class="sample"><h3>cellpadding="30"</h3>
+        <table border="1" cellpadding="30"><tr><td>Hàng 1, ô 1</td><td>Hàng 1, ô 2</td></tr><tr><td>Hàng 2, ô 1</td><td>Hàng 2, ô 2</td></tr></table>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>05 / Khoảng cách giữa các ô — cellspacing</h2>
+    <div class="examples">
+      <div class="sample"><h3>cellspacing="0"</h3>
+        <table border="1" cellspacing="0"><tr><td>Hàng 1, ô 1</td><td>Hàng 1, ô 2</td></tr><tr><td>Hàng 2, ô 1</td><td>Hàng 2, ô 2</td></tr></table>
+      </div>
+      <div class="sample"><h3>cellspacing="10"</h3>
+        <table border="1" cellspacing="10"><tr><td>Hàng 1, ô 1</td><td>Hàng 1, ô 2</td></tr><tr><td>Hàng 2, ô 1</td><td>Hàng 2, ô 2</td></tr></table>
+      </div>
+      <div class="sample"><h3>cellspacing="30"</h3>
+        <table border="1" cellspacing="30"><tr><td>Hàng 1, ô 1</td><td>Hàng 1, ô 2</td></tr><tr><td>Hàng 2, ô 1</td><td>Hàng 2, ô 2</td></tr></table>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>06 / Gộp ô theo hàng — rowspan</h2>
+    <div class="examples"><div class="sample">
+      <table border="1" cellpadding="7">
+        <tr><th>Họ tên:</th><td>Bill Gates</td></tr>
+        <tr><th rowspan="2">Số điện thoại:</th><td>555 77 854</td></tr>
+        <tr><td>555 77 855</td></tr>
+      </table>
+    </div></div>
+  </section>
+
+  <section>
+    <h2>07 / Gộp ô theo cột — colspan</h2>
+    <div class="examples"><div class="sample">
+      <table border="1" cellpadding="7">
+        <tr><th>Họ tên</th><th colspan="2">Số điện thoại</th></tr>
+        <tr><td>Bill Gates</td><td>555 77 854</td><td>555 77 855</td></tr>
+      </table>
+    </div></div>
+  </section>
+
+  <section>
+    <h2>08 / Màu nền toàn bảng — bgcolor</h2>
+    <div class="examples"><div class="sample">
+      <table border="1" bgcolor="red" cellpadding="8">
+        <tr><td>Đầu tiên</td><td>Hàng</td></tr>
+        <tr><td>Thứ hai</td><td>Hàng</td></tr>
+      </table>
+    </div></div>
+  </section>
+
+  <section>
+    <h2>09 / Hình nền toàn bảng — background</h2>
+    <p>Hình nền dùng tệp <code>bgdesert.jpg</code> đi kèm trang này.</p>
+    <div class="examples"><div class="sample">
+      <table border="1" background="bgdesert.jpg" class="background-example" cellpadding="8">
+        <tr><td>Đầu tiên</td><td>Hàng</td></tr>
+        <tr><td>Thứ hai</td><td>Hàng</td></tr>
+      </table>
+    </div></div>
+  </section>
+
+  <section>
+    <h2>10 / Màu và hình nền của từng ô</h2>
+    <div class="examples"><div class="sample">
+      <table border="1" cellpadding="8">
+        <tr><td bgcolor="red">Đầu tiên</td><td>Hàng</td></tr>
+        <tr><td background="bgdesert.jpg">Thứ hai</td><td>Hàng</td></tr>
+      </table>
+    </div></div>
+  </section>
+
+  <p><small>Trang này giữ các thuộc tính HTML như border, cellpadding, cellspacing, bgcolor, background để thực hành đúng các ví dụ trong slide; ở dự án web hiện đại, nhiều thuộc tính trình bày nên được thay bằng CSS.</small></p>
+</main>
+</body>
+</html>

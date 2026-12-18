@@ -1,292 +1,215 @@
 :root {
-  --mouse-x: 50%;
-  --mouse-y: 40%;
-
-  --color-1: #182b94;
-  --color-2: #6024a7;
-  --color-3: #e64da8;
+  --paper: #f0ebdb;
+  --ink: #22231e;
+  --olive: #62664d;
+  --muted: #898779;
+  --line: #b8b3a4;
 }
 
 * {
-  margin: 0;
-  padding: 0;
   box-sizing: border-box;
 }
 
 body {
+  margin: 0;
+  padding: 24px 5%;
   min-height: 100vh;
-  font-family: Arial, sans-serif;
-  color: white;
-
-  background:
-    radial-gradient(
-      circle at var(--mouse-x) var(--mouse-y),
-      var(--color-3) 0%,
-      transparent 55%
-    ),
-    linear-gradient(125deg, var(--color-1), var(--color-2));
-
-  background-attachment: fixed;
 
   display: flex;
   flex-direction: column;
+
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
 }
 
-/* Navigation */
-
-nav {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 30px 5%;
-  font-size: 13px;
-  letter-spacing: 2px;
-}
-
-nav span {
-  opacity: 0.65;
-}
-
-/* Main content */
-
-main {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 60px 20px;
-}
-
-.hero {
-  text-align: center;
-  margin-bottom: 50px;
-}
-
-.subtitle {
-  font-size: 12px;
-  letter-spacing: 5px;
-  margin-bottom: 20px;
-  opacity: 0.8;
-}
-
-h1 {
-  font-size: clamp(60px, 10vw, 120px);
-  font-weight: 800;
-  line-height: 0.95;
-  letter-spacing: -5px;
-}
-
-h1 span {
-  color: #ff9adf;
-}
-
-.description {
-  margin-top: 25px;
-  opacity: 0.8;
-  font-size: 16px;
-}
-
-/* Exercise cards */
-
-.exercises {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 24px;
-  width: 100%;
-}
-
-.card {
-  width: 240px;
-  padding: 28px;
-
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  border-radius: 20px;
-
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-
-  color: white;
+a {
+  color: inherit;
   text-decoration: none;
-
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
-
-  transition:
-    transform 0.3s ease,
-    background 0.3s ease,
-    box-shadow 0.3s ease;
 }
 
-.card:hover {
-  transform: translateY(-10px) scale(1.03);
-
-  background: rgba(255, 255, 255, 0.2);
-
-  box-shadow:
-    0 20px 50px rgba(0, 0, 0, 0.25),
-    0 0 30px rgba(255, 150, 220, 0.25);
-}
-
-.card-header {
-  display: flex;
-  justify-content: space-between;
-  font-size: 12px;
-  letter-spacing: 2px;
-  opacity: 0.7;
-}
-
-.card h2 {
-  font-size: 60px;
-  margin-top: 20px;
-  margin-bottom: 8px;
-}
-
-.card p {
-  font-size: 14px;
-}
-
-/* Footer */
-
+.topbar,
 footer {
   display: flex;
   justify-content: space-between;
-  padding: 30px 5%;
-  font-size: 11px;
+  align-items: center;
+
+  font-size: 10px;
   letter-spacing: 2px;
-  opacity: 0.6;
 }
 
-/* Responsive */
-
-@media (max-width: 600px) {
-  nav,
-  footer {
-    font-size: 9px;
-    letter-spacing: 1px;
-  }
-
-  h1 {
-    letter-spacing: -3px;
-  }
-
-  .card {
-    width: 100%;
-    max-width: 320px;
-  }
+.topbar {
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--ink);
 }
-
-/* GRID LAYOUT */
 
 main {
-  padding: 30px 20px;
+  flex: 1;
 }
 
 .hero {
-  margin-bottom: 35px;
+  padding: 60px 0 40px;
+}
+
+.eyebrow {
+  font-family: Georgia, serif;
+  font-style: italic;
+  color: var(--olive);
+  font-size: 18px;
 }
 
 h1 {
-  font-size: clamp(48px, 7vw, 90px);
+  margin: 24px 0;
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(48px, 9vw, 140px);
+  font-weight: normal;
+  letter-spacing: -0.055em;
+  line-height: 0.95;
+}
+
+h1 span {
+  color: var(--olive);
+}
+
+.subtitle {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--olive);
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+
+  border-top: 1px solid var(--ink);
+  padding-top: 10px;
+
+  font-size: 12px;
+  font-weight: bold;
 }
 
 .exercises {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
 
-  width: 100%;
-  max-width: 1000px;
+  gap: 48px 24px;
+  margin: 64px 0;
 }
 
 .card {
-  width: 100%;
-  max-width: none;
-  min-width: 0;
-  min-height: 140px;
-  padding: 20px;
+  display: block;
+  min-height: 120px;
 }
 
 .card h2 {
+  margin: 0;
+  padding-bottom: 6px;
+
   font-size: 42px;
-  margin-top: 12px;
+  font-weight: normal;
+  letter-spacing: -3px;
+
+  border-bottom: 1px solid currentColor;
+}
+
+.card h3 {
+  margin: 8px 0 18px;
+  font-size: 13px;
+  font-weight: normal;
+  text-transform: uppercase;
+}
+
+.card p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--olive);
+}
+
+.card:hover:not(.disabled) {
+  color: var(--olive);
+}
+
+.card:hover:not(.disabled) h3 {
+  text-decoration: underline;
 }
 
 .card.disabled {
-  opacity: 0.35;
-  cursor: not-allowed;
-  pointer-events: none;
+  opacity: 0.4;
+  cursor: default;
 }
-
-/* PAGINATION */
 
 .pagination {
   display: flex;
   justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 30px;
+  gap: 12px;
+  margin: 32px 0 12px;
 }
 
 .pagination button {
-  min-width: 42px;
-  height: 42px;
-  padding: 0 12px;
+  background: transparent;
+  border: 1px solid var(--line);
+  padding: 8px 12px;
 
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  border-radius: 10px;
-
-  color: white;
-  font-size: 14px;
+  font-family: inherit;
+  color: var(--ink);
   cursor: pointer;
-
-  backdrop-filter: blur(15px);
-  transition: 0.2s ease;
-}
-
-.pagination button:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.3);
-  transform: translateY(-3px);
 }
 
 .pagination button.active {
-  background: white;
-  color: #6024a7;
-  font-weight: bold;
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
 }
 
 .pagination button:disabled {
   opacity: 0.3;
-  cursor: not-allowed;
+  cursor: default;
 }
 
 .page-info {
-  margin-top: 15px;
-  font-size: 12px;
-  opacity: 0.6;
+  text-align: center;
+  color: var(--olive);
+  font-size: 11px;
 }
 
-/* RESPONSIVE */
+.back-link {
+  display: inline-block;
+  margin-top: 30px;
+  font-size: 12px;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+.empty-state {
+  color: var(--olive);
+  font-size: 13px;
+  padding: 32px 0;
+}
+
+footer {
+  margin-top: 80px;
+  padding: 16px 0;
+  border-top: 1px solid var(--ink);
+  color: var(--olive);
+}
 
 @media (max-width: 768px) {
   .exercises {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 20px;
   }
 
-  .card {
-    min-height: 120px;
-  }
-}
-
-@media (max-width: 360px) {
-  .card {
-    padding: 12px;
+  .hero {
+    padding: 40px 0;
   }
 
-  .card h2 {
-    font-size: 32px;
+  .topbar,
+  footer {
+    letter-spacing: 1px;
+    font-size: 9px;
   }
 }

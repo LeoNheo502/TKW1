@@ -1,9 +1,9 @@
-/* TKW1 · Nền ASCII V3. Chỉ lớp nước cập nhật theo thời gian. */
+/* TKW1 · Nền ASCII V8 · Chỉ trang chọn buổi và chọn bài. */
 (() => {
   'use strict';
-  if (!document.body || document.getElementById('tkw-water')) return;
+  if (!document.querySelector('.topbar + main .exercises') || document.getElementById('tkw-water')) return;
 
-  const LOOP_MS = 10000, FPS = 25, INK = '#62664d';
+  const LOOP_MS = 20000, FPS = 25, INK = '#62664d';
   const W = 1309, H = 1148, TAU = 2 * Math.PI;
   const { sin, cos, abs, min, max, hypot, floor, round, exp } = Math;
   const clamp = (x, lo = 0, hi = 1) => min(hi, max(lo, x));
@@ -93,7 +93,7 @@
     const { path, profile, length, cycle, seed } = stream;
     const dx = W/cols, dy = H/rows, count = cols*rows;
     const best = new Float64Array(count).fill(Infinity);
-    const along = new Float64Array(count), normal = new Float64Array(count);
+    const light = new Float32Array(count), along = new Float64Array(count), normal = new Float64Array(count);
     for (let j = 1; j < path.length; j++) {
       const a = path[j-1], b = path[j], vx = b.x-a.x, vy = b.y-a.y;
       const squared = vx*vx + vy*vy, len = Math.sqrt(squared), pad = 150;
@@ -105,6 +105,7 @@
         const d2 = (x-t*vx)**2 + (y-t*vy)**2;
         if (d2 >= best[i]) continue;
         best[i] = d2;
+        light[i] = (.56*vy-.83*vx)/len;
         along[i] = mix(a.length,b.length,t);
         normal[i] = (vx*y-vy*x)/len;
       }
@@ -119,7 +120,7 @@
       const radius = mix(p.radius,next.radius,pos-j);
       if (abs(n) > radius*2.25+15) continue;
       const dither = ((i%cols & 3)*7 + (floor(i/cols) & 3)*11)%16/16;
-      cells.push({ i, s, n, radius, u: (along[i]+17*seed)%cycle, dither });
+      cells.push({ i, s, n, radius, light:light[i], u: (along[i]+17*seed)%cycle, dither });
     }
     return cells;
   }
@@ -147,7 +148,7 @@
     return tones[clamp(floor((tone*min(1,cover*1.4)+(cell.dither-.5)*.18)*5.95),0,4)];
   }
 
-  function flow(stream, time, power, ink) {
+  function flow(stream, time, power, ink, shine) {
     const T = TAU*time, cycle = stream.cycle, light = .08*sin(T);
     const cuts = prepare(stream,T);
     for (const cell of stream.cells) {
@@ -186,40 +187,22 @@
         pulse((rim-3.9)/5.6)*(.68+.29*side), pulse((rim-8)/9.5)*(.23+.43*side),
         pulse((v-fold)*R/6.7)*(.72+.28*cos(3*lean+1.2)),
         pulse((v+fold)*R/7.1)*(.72-.28*cos(2*lean+T)));
-      ink[cell.i] = round(100*density*smooth(.05,.82,cover));
+      // Ánh xiên bám theo độ cong. Giữ nguyên viền, giọt rời và khoảng rỗng V3.
+      const sun=.5+.5*z*cell.light;
+      const sheen=.5+.5*cos(3*lean+1.7*z+stream.seed);
+      const flank=(v-fold)*R, seam=(v+fold)*R;
+      const reflection=max(
+        pulse((rim-10)/4.6)*smooth(.18,.95,sun)*smooth(.21,.84,sheen),
+        pulse((flank+6)/5)*smooth(.4,.93,sheen),
+        pulse((seam-6)/5)*smooth(.48,.95,1-sheen)
+      )*smooth(1,7,rim)*(1-spray);
+      const alpha=smooth(.05,.82,cover);
+      ink[cell.i]=round(100*clamp(density*(1-.84*reflection))*alpha);
+      shine[cell.i]=round(100*smooth(.22,.86,reflection)*alpha);
     }
   }
 
-  // Giữ khoảng thở quanh chữ và không vẽ lên ảnh, bảng hay ví dụ.
-  function textBounds() {
-    const boxes = [], range = document.createRange();
-    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-    const protectedAreas = 'img, table, marquee, .example, .sample, video, input, textarea, button, select';
-    const add = b => {
-      if (b.width && b.height) boxes.push([b.left+scrollX-2, b.top+scrollY, b.right+scrollX+2, b.bottom+scrollY]);
-    };
-    while (walker.nextNode()) {
-      const node = walker.currentNode;
-      if (!node.data.trim() || node.parentElement.closest('script,style,noscript,'+protectedAreas)) continue;
-      range.selectNodeContents(node);
-      for (const box of range.getClientRects()) add(box);
-    }
-    document.querySelectorAll(protectedAreas).forEach(el => add(el.getBoundingClientRect()));
-    return boxes;
-  }
-
-  function clearance(boxes, x, y, water = false) {
-    let fade = 1;
-    for (const b of boxes) {
-      const dx = max(0,b[0]-x,x-b[2]), dy = max(0,b[1]-y,y-b[3]);
-      if (dx > 21 || dy > 21) continue;
-      const low = water ? (b[3]-b[1] > 25 && b[3]-b[1] < 125 ? .48 : .06) : 0;
-      fade = min(fade,mix(low,1,smooth(2,21,Math.sqrt(dx*dx+dy*dy))));
-    }
-    return fade;
-  }
-
-  function paper(ctx,w,h,boxes,opacity) {
+  function paper(ctx,w,h,opacity) {
     const cols = round(w/8.5), rows = round(h/11.8);
     ctx.fillStyle = INK;
     ctx.font = '11px "DejaVu Sans Mono", Consolas, monospace';
@@ -227,7 +210,6 @@
     ctx.textBaseline = 'middle';
     for (let r = 0; r < rows; r++) {
       const y = round((r+.5)*h/rows), v = y/111;
-      const near = boxes.filter(b => y > b[1]-24 && y < b[3]+24);
       for (let c = 0; c < cols; c++) {
         const x = round((c+.5)*w/cols), u = x/125;
         const p = v+.63*sin(1.28*u+.44*v)+.39*sin(1.2*v+.65*u)+.16*cos(2.4*u-.8*v);
@@ -236,10 +218,8 @@
         const lace = .5+.5*cos(10.4*p-1.33*u+1.55*cos(1.3*u+v)+.3*fine);
         const strength = clamp(.13+.48*broad+.21*lace+.17*fine+.1*sin(2*u-.4*v));
         if (hash(c+139,r+31) > .41+.52*strength) continue;
-        const safe = clearance(near,x,y);
-        if (safe < .05) continue;
         const grain = hash(c+842,r+5);
-        ctx.globalAlpha = opacity*safe*(.061+.079*strength+.022*grain);
+        ctx.globalAlpha = opacity*(.061+.079*strength+.022*grain);
         ctx.fillText('··:+xoO'[floor(6.65*clamp(strength+(grain-.5)*.38))],x,y);
       }
     }
@@ -263,30 +243,33 @@
   // Một dải ký tự mẫu nhỏ thay cho việc raster font trong từng frame.
   const atlas = document.createElement('canvas');
   atlas.width = 1616;
-  atlas.height = 16;
+  atlas.height = 32;
   const pen = atlas.getContext('2d');
-  pen.fillStyle = INK;
   pen.textAlign = 'center';
   pen.textBaseline = 'middle';
   for (let i = 10; i <= 100; i++) {
     const v = i/100;
-    pen.globalAlpha = (.08+.362*v**1.18)*(i >= 90 ? .83 : 1);
-    pen.font = 'bold '+(5.7+1.8*v)+'px "DejaVu Sans Mono", Consolas, monospace';
-    pen.fillText(' ··:+xoO@●'[min(9,floor(i/10))],16*i+8,8);
+    pen.fillStyle = INK;
+    pen.globalAlpha = .115+.375*v;
+    pen.font = 'bold '+(6.5+1.35*v)+'px "DejaVu Sans Mono", Consolas, monospace';
+    pen.fillText(' ·.:+xoO%@'[min(9,floor(i/10))],16*i+8,8);
+    pen.fillStyle = '#fffefa';
+    pen.globalAlpha = .96*v;
+    pen.font = 'bold '+(6+3*v)+'px "DejaVu Sans Mono", Consolas, monospace';
+    pen.fillText(' .:-+**#%@'[min(9,floor(i/10))],16*i+8,24);
   }
 
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const catalog = !!document.querySelector('.topbar + main .exercises');
   let grid, phase = .06, last = 0, raf = 0, resizeTimer;
 
   function fit() {
     root.hidden = true;
     const doc = document.documentElement;
     const w = doc.clientWidth, h = max(doc.clientHeight,doc.scrollHeight);
-    const boxes = textBounds();
+    // Các thay đổi font và ResizeObserver có thể trùng nhau.
     root.style.height = h+'px';
     root.hidden = false;
-    if (!w || !h) return;
+    if (!w || !h || (grid?.w === w && grid.h === h)) return;
     // Chặn canvas quá lớn trên màn hình rộng và bài dài.
     const ratio = min(1,8192/h,8192/w,Math.sqrt(4000000/(w*h)));
     for (const ctx of [background, water]) {
@@ -294,41 +277,40 @@
       ctx.canvas.height = round(h*ratio);
       ctx.setTransform(ratio,0,0,ratio,0,0);
     }
-    paper(background,w,h,boxes,(catalog ? .78 : .61)*(w < 640 ? .8 : 1));
+    paper(background,w,h,w < 640 ? .40 : .51);
     const cols = clamp(round(w/4.8125),72,272), rows = clamp(round(h/6.5),80,260);
     const count = cols*rows;
     if (!grid || grid.cols !== cols || grid.rows !== rows) {
       for (const st of streams) st.cells = project(st,cols,rows);
     }
-    const size = 2*round(clamp(Math.sqrt(w*h/(1309*1248))*8,5,10));
-    const opacity = (catalog ? 1 : .67)*min(1,w/930+.2);
-    const points = [], visited = new Uint8Array(count);
-    const byRow = Array.from({length:rows},(_,r) => {
-      const y = (r+.5)*h/rows;
-      return boxes.filter(b => y >= b[1]-21 && y <= b[3]+21);
-    });
-    for (const st of streams) for (const {i} of st.cells) {
-      if (visited[i]) continue;
-      visited[i] = 1;
-      const r = floor(i/cols), x = (i%cols+.5)*w/cols, y = (r+.5)*h/rows;
-      points.push({i, x:round(x)-size/2, y:round(y)-size/2, alpha:opacity*clearance(byRow[r],x,y,true)});
+    const size = 2*round(clamp(Math.sqrt(w*h/(1309*1248))*8,7,10));
+    const points = [], seen = new Uint8Array(count);
+    for (const stream of streams) for (const cell of stream.cells) {
+      const i = cell.i;
+      if (!seen[i]) {
+        const x = (i%cols+.5)*w/cols, y = (floor(i/cols)+.5)*h/rows;
+        points.push({i, x:round(x)-size/2, y:round(y)-size/2});
+        seen[i]=1;
+      }
     }
-    grid = { w,h,cols,rows,size,points, power:new Float32Array(count), ink:new Uint8Array(count) };
+    grid = { w,h,cols,rows,size,points, power:new Float32Array(count),
+      ink:new Uint8Array(count), shine:new Uint8Array(count) };
+    water.canvas.style.opacity = min(1,w/1100+.44);
     draw();
   }
 
   function draw() {
     if (!grid) return;
-    const {w,h,size,points,power,ink} = grid;
+    const {w,h,size,points,power,ink,shine} = grid;
     power.fill(0);
     ink.fill(0);
-    for (const stream of streams) flow(stream,phase,power,ink);
+    shine.fill(0);
+    for (const stream of streams) flow(stream,phase,power,ink,shine);
     water.clearRect(0,0,w,h);
     for (const p of points) {
-      const value = ink[p.i];
+      const flash = shine[p.i] >= 18, value = flash ? shine[p.i] : ink[p.i];
       if (value < 10) continue;
-      water.globalAlpha = p.alpha;
-      water.drawImage(atlas,value*16,0,16,16,p.x,p.y,size,size);
+      water.drawImage(atlas,value*16,flash ? 16 : 0,16,16,p.x,p.y,size,size);
     }
   }
 
@@ -336,7 +318,7 @@
     if (!last) last = now;
     const steps = floor((now-last)*FPS/1000);
     if (steps > 0) {
-      phase = (phase + min(steps,4)/(LOOP_MS*FPS/1000))%1;
+      phase = (phase + min(steps,4)*1000/(FPS*LOOP_MS))%1;
       last += steps*1000/FPS;
       draw();
     }
@@ -345,6 +327,7 @@
   function playback() {
     cancelAnimationFrame(raf);
     last = 0;
+    if (motion.matches) draw();
     if (!document.hidden && !motion.matches) raf = requestAnimationFrame(tick);
   }
   function schedule() {

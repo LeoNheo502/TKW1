@@ -1,25 +1,37 @@
 @import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&display=swap");
+
 :root {
   --paper: #f0ebdb;
   --ink: #22231e;
   --olive: #62664d;
   --muted: #898779;
   --line: #b8b3a4;
+
+  /* Khoảng cách của hero: chỉ chỉnh ở đây. */
+  --hero-top: clamp(40px, 4.2vw, 60px);
+  --hero-bottom: clamp(44px, 5vw, 66px);
 }
 
 * {
   box-sizing: border-box;
 }
 
-body {
-  margin: 0;
-  padding: 24px 5%;
-  min-height: 100vh;
+html {
+  scroll-behavior: smooth;
+}
 
+body {
+  position: relative;
   display: flex;
   flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  padding: 24px 5%;
+  overflow-x: hidden;
 
   background: var(--paper);
+  /* Viền sáng chỉ theo nét chữ, không che cả hình chữ nhật. */
+  text-shadow: 0 0 1px var(--paper), 0 0 2px var(--paper), 0 0 4px var(--paper);
   color: var(--ink);
   font-family: Arial, Helvetica, sans-serif;
 }
@@ -29,12 +41,21 @@ a {
   text-decoration: none;
 }
 
+/* Đặt nội dung phía trước nền ASCII. */
+.topbar,
+main,
+footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* Header & Footer */
 .topbar,
 footer {
   display: flex;
   justify-content: space-between;
   align-items: center;
-
+  gap: 16px;
   font-size: 10px;
   letter-spacing: 2px;
 }
@@ -44,36 +65,36 @@ footer {
   border-bottom: 1px solid var(--ink);
 }
 
+/* Main & Hero: khoảng trống phía trên chỉ nằm ở main. */
 main {
   flex: 1;
+  width: 100%;
+  max-width: 1700px;
+  margin-inline: auto;
+  padding-top: var(--hero-top);
 }
 
 .hero {
-  padding: 60px 0 40px;
+  margin: 0;
+  padding: 0 0 var(--hero-bottom);
 }
 
 .eyebrow {
-  font-family: "Playfair Display", Georgia, serif;
-  font-style: italic;
+  margin: 0 0 18px;
   color: var(--olive);
-  font-size: 18px;
-  letter-spacing: 0;
-  line-height: 1.5;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 16px;
+  font-style: italic;
+  line-height: 1.4;
 }
 
 h1 {
-  margin: 24px 0;
-
-  font-family: "Playfair Display", Georgia, serif;
-  font-size: clamp(48px, 8vw, 125px);
-  font-weight: 400;
-
+  margin: 0 0 18px;
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  font-size: clamp(52px, 7vw, 104px);
+  font-weight: 500;
   letter-spacing: -0.025em;
-  line-height: 1.15;
-}
-
-h1 span {
-  color: var(--olive);
+  line-height: 1.12;
 }
 
 h1 span {
@@ -81,48 +102,49 @@ h1 span {
 }
 
 .subtitle {
-  font-size: 10px;
-  letter-spacing: 3px;
+  margin: 0;
   color: var(--olive);
+  font-size: 11px;
+  letter-spacing: 4px;
 }
 
+/* Tiêu đề từng khu vực */
 .section-heading {
   display: flex;
   justify-content: space-between;
-
+  align-items: baseline;
+  gap: 16px;
   border-top: 1px solid var(--ink);
   padding-top: 10px;
-
   font-size: 12px;
   font-weight: bold;
 }
 
+/* Lưới bài tập */
 .exercises {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-
   gap: 48px 24px;
-  margin: 64px 0;
+  margin: 56px 0 64px;
 }
 
 .card {
   display: block;
-  min-height: 120px;
   min-width: 0;
+  min-height: 120px;
 }
 
 .card h2 {
   margin: 0;
   padding-bottom: 6px;
-
+  border-bottom: 1px solid currentColor;
   font-size: 42px;
   font-weight: normal;
   letter-spacing: -3px;
-
-  border-bottom: 1px solid currentColor;
 }
 
 .card h3 {
+  font-family: Arial, Helvetica, "DejaVu Sans", sans-serif;
   margin: 8px 0 18px;
   font-size: 13px;
   font-weight: normal;
@@ -131,24 +153,31 @@ h1 span {
 
 .card p {
   margin: 0;
+  color: var(--olive);
   font-size: 12px;
   line-height: 1.6;
+}
+
+.card:not(.disabled):hover,
+.card:not(.disabled):focus-visible {
   color: var(--olive);
 }
 
-.card:hover:not(.disabled) {
-  color: var(--olive);
-}
-
-.card:hover:not(.disabled) h3 {
+.card:not(.disabled):hover h3,
+.card:not(.disabled):focus-visible h3 {
   text-decoration: underline;
 }
 
 .card.disabled {
-  opacity: 0.4;
+  color: #878577;
   cursor: default;
 }
 
+.card.disabled p {
+  color: inherit;
+}
+
+/* Phân trang */
 .pagination {
   display: flex;
   justify-content: center;
@@ -157,19 +186,19 @@ h1 span {
 }
 
 .pagination button {
-  background: transparent;
-  border: 1px solid var(--line);
   padding: 8px 12px;
-
-  font-family: inherit;
+  border: 1px solid var(--line);
+  background: transparent;
   color: var(--ink);
+  font-family: inherit;
   cursor: pointer;
 }
 
 .pagination button.active {
+  text-shadow: none;
+  border-color: var(--ink);
   background: var(--ink);
   color: var(--paper);
-  border-color: var(--ink);
 }
 
 .pagination button:disabled {
@@ -178,9 +207,9 @@ h1 span {
 }
 
 .page-info {
-  text-align: center;
   color: var(--olive);
   font-size: 11px;
+  text-align: center;
 }
 
 .back-link {
@@ -194,45 +223,58 @@ h1 span {
 }
 
 .empty-state {
+  padding: 32px 0;
   color: var(--olive);
   font-size: 13px;
-  padding: 32px 0;
 }
 
 footer {
-  margin-top: 80px;
+  margin-top: 64px;
   padding: 16px 0;
   border-top: 1px solid var(--ink);
   color: var(--olive);
 }
 
+/* Máy tính bảng */
 @media (max-width: 768px) {
+  :root {
+    --hero-top: 38px;
+    --hero-bottom: 48px;
+  }
+
   .exercises {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 32px 20px;
-  }
-
-  .hero {
-    padding: 40px 0;
+    margin-top: 42px;
   }
 
   .topbar,
   footer {
-    letter-spacing: 1px;
     font-size: 9px;
+    letter-spacing: 1px;
   }
 }
 
-/* Giữ tiêu đề dễ đọc khi dùng dấu tiếng Việt trên màn hình nhỏ. */
+/* Điện thoại */
 @media (max-width: 480px) {
+  :root {
+    --hero-top: 30px;
+    --hero-bottom: 38px;
+  }
+
   body {
     padding: 20px 5%;
   }
 
   h1 {
     font-size: clamp(40px, 10vw, 72px);
-    letter-spacing: -0.01em;
-    overflow-wrap: anywhere;
+    letter-spacing: -0.015em;
+    line-height: 1.14;
+    overflow-wrap: break-word;
+  }
+
+  .subtitle {
+    letter-spacing: 3px;
   }
 
   .exercises {
@@ -243,3 +285,30 @@ footer {
     font-size: 36px;
   }
 }
+
+/* Tôn trọng cài đặt giảm chuyển động của người dùng. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* TKW1 SESSION SPACING FIX START */
+/* Chi ap dung cho lien ket quay ve o trang Buoi; trang chu khong doi. */
+:root {
+  --session-back-gap: clamp(28px, 3.2vw, 42px);
+}
+
+main > .back-link {
+  display: block;
+  width: fit-content;
+  margin: 0 0 var(--session-back-gap);
+  line-height: 1.5;
+}
+
+@media (max-width: 480px) {
+  :root {
+    --session-back-gap: 26px;
+  }
+}
+/* TKW1 SESSION SPACING FIX END */

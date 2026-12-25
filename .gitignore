@@ -21,3 +21,18 @@ Thumbs.db
 # IDE
 .vscode/
 .idea/
+water-ascii.local.json
+.water-ascii-*.tmp
+index.backup.waterlocal.*.html
+water-ascii.local.json
+.water-ascii-*.tmp
+index.backup.waterlocal.*.html
+water-v35/
+install-water-v35.ps1
+README_WATER_V35.txt
+water-ascii.local.json
+.water-ascii-*.tmp
+index.backup.waterlocal.*.html
+water-v35/
+install-water-v35.ps1
+README_WATER_V35.txt

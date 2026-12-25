@@ -13,8 +13,12 @@ const sessions = {
     },
     3: {
         title: "Ngày 18/12/2026",
-        description: "05 bài trên lớp / Chưa có Lab"
-    }
+        description: "05 bài trên lớp / Không có Lab"
+    },
+    4: {
+        title: "Ngày 25/12/2026",
+        description: ""
+    },
 };
 
 let currentPage = 1;

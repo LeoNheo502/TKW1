@@ -228,7 +228,7 @@
   const root = document.createElement('div');
   root.id = 'tkw-water';
   root.setAttribute('aria-hidden','true');
-  root.style.cssText = 'position:absolute;top:0;left:0;width:100%;z-index:-1;overflow:hidden;pointer-events:none;user-select:none;contain:strict';
+  root.style.cssText = 'position:fixed;top:0;left:0;width:100vw;z-index:-1;overflow:hidden;pointer-events:none;user-select:none;contain:strict';
   function layer() {
     const canvas = document.createElement('canvas');
     canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none';
@@ -264,8 +264,7 @@
 
   function fit() {
     root.hidden = true;
-    const doc = document.documentElement;
-    const w = doc.clientWidth, h = max(doc.clientHeight,doc.scrollHeight);
+    const w = window.innerWidth, h = window.innerHeight;
     // Các thay đổi font và ResizeObserver có thể trùng nhau.
     root.style.height = h+'px';
     root.hidden = false;
@@ -318,7 +317,7 @@
     if (!last) last = now;
     const steps = floor((now-last)*FPS/1000);
     if (steps > 0) {
-      phase = (phase + min(steps,4)*1000/(FPS*LOOP_MS))%1;
+      phase = (.06 + (Date.now()%LOOP_MS)/LOOP_MS)%1;
       last += steps*1000/FPS;
       draw();
     }
@@ -327,7 +326,8 @@
   function playback() {
     cancelAnimationFrame(raf);
     last = 0;
-    if (motion.matches) draw();
+    phase = motion.matches ? .06 : (.06 + (Date.now()%LOOP_MS)/LOOP_MS)%1;
+    draw();
     if (!document.hidden && !motion.matches) raf = requestAnimationFrame(tick);
   }
   function schedule() {
